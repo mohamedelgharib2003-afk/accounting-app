@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة المحاسبة</title>
+    <style>
+        body {
+            direction: rtl;
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        .box {
+            width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, button {
+            padding: 8px;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .income { color: green; }
+        .expense { color: crimson; }
+        .delete {
+            color: red;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        hr { margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>لوحة المحاسبة</h2>
+
+    <form action="/add-income" method="POST">
+        <input type="number" name="amount" placeholder="دخل" required>
+        <button>إضافة دخل</button>
+    </form>
+
+    <form action="/add-expense" method="POST">
+        <input type="number" name="amount" placeholder="مصروف" required>
+        <button>إضافة مصروف</button>
+    </form>
+
+    <hr>
+
+    <p>إجمالي الدخل: {{ income }}</p>
+    <p>إجمالي المصروف: {{ expenses }}</p>
+    <p><strong>الرصيد: {{ balance }}</strong></p>
+
+    <hr>
+
+    <h3>سجل الدخل</h3>
+    {% for i in income_list %}
+        <p class="income">
+            + {{ i[1] }} | {{ i[2] }}
+            <a class="delete" href="/delete-income/{{ i[0] }}">حذف</a>
+        </p>
+    {% else %}
+        <p>لا يوجد دخل</p>
+    {% endfor %}
+
+    <h3>سجل المصروف</h3>
+    {% for e in expense_list %}
+        <p class="expense">
+            - {{ e[1] }} | {{ e[2] }}
+            <a class="delete" href="/delete-expense/{{ e[0] }}">حذف</a>
+        </p>
+    {% else %}
+        <p>لا يوجد مصروف</p>
+    {% endfor %}
+
+    <hr>
+    <a href="/logout">تسجيل خروج</a>
+</div>
+
+</body>
+</html>
